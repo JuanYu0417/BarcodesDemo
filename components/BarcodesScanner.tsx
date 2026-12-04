@@ -2,7 +2,7 @@
 
 import { BarcodeScanningResult, CameraType, CameraView, useCameraPermissions } from 'expo-camera';
 import { useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 type BarcodeScannerProps = {
   onScan: (value: number) => void;
@@ -21,8 +21,11 @@ export default function BarcodeScanner({ onScan }: BarcodeScannerProps) {
         // Camera permissions are not granted yet.
         return (
             <View style={styles.container}>
-                <Text style={styles.message}>We need your permission to show the camera</Text>
-                <Button onPress={requestPermission} title="grant permission" />
+                <Text style={styles.message}>
+                  {permission.canAskAgain ? 'We need your permission to show the camera' : 'Permission is required to use the camera'}
+                </Text>
+                <Button title={permission.canAskAgain ? 'grant permission' : 'permission required'} 
+                onPress={permission.canAskAgain ? requestPermission : () => Linking.openSettings()} />
             </View>
         );
     }
@@ -49,7 +52,9 @@ function handleBarcodeScanned({ data }:  BarcodeScanningResult ) {
      )} 
 
     <View style={styles.buttonContainer}>
-        <Button onPress={toggleCameraFacing} title="Flip Camera" />
+        <Pressable style={styles.button} onPress={toggleCameraFacing}>
+          <Text style={styles.text}>Flip Camera</Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -76,17 +81,17 @@ const styles = StyleSheet.create({
   buttonContainer: {
     position: 'absolute',
     bottom: 64,
-    flexDirection: 'row',
-    backgroundColor: 'transparent',
     width: '100%',
-    paddingHorizontal: 64,
-  },
-  button: {
-    flex: 1,
     alignItems: 'center',
   },
+  button: {
+    backgroundColor: '#1E88E5',
+    paddingVertical: 12,
+    paddingHorizontal: 28,
+    borderRadius: 24,
+  },
   text: {
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: 'bold',
     color: 'white',
   },
