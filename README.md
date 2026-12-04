@@ -1,10 +1,10 @@
-#Barcodes
+# Barcodes
 ## Install libraries
 ```bash
 npx expo install expo-camera
 ```
 ## Configuration in app config
-```bash
+```tsx
 {
   "expo": {
     "plugins": [
@@ -20,4 +20,9 @@ npx expo install expo-camera
     ]
   }
 }
+```
+## Tips
+**CameraView** defaults to **autofocus="off"** on iOS. Add :
+```tsx
+<CameraView autofocus="on" ... />
 ```
