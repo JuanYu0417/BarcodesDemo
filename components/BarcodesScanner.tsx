@@ -43,7 +43,7 @@ function handleBarcodeScanned({ data }:  BarcodeScanningResult ) {
 
   return (
     <View style={styles.container}>
-      <CameraView autofocus="on" style={styles.camera} facing={facing} barcodeScannerSettings = {{ barcodeTypes: ['ean13', 'code128'] }} 
+      <CameraView autofocus="on" style={styles.camera} facing={facing} barcodeScannerSettings = {{ barcodeTypes: ['ean13', 'ean8', 'code128'] }} 
       onBarcodeScanned={scanned ? undefined : handleBarcodeScanned} />
      {scanned && (
         <View style={styles.restBox}>

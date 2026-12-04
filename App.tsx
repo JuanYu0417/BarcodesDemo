@@ -1,7 +1,5 @@
-import { CameraType, CameraView, useCameraPermissions } from 'expo-camera';
-import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import BarcodeScanner from './components/BarcodesScanner';
 
 export default function App() {
@@ -30,7 +28,7 @@ const styles = StyleSheet.create({
   banner: {
     position: 'absolute',
     alignSelf: 'center',
-    bottom: 50,
+    bottom: 130,
     backgroundColor: 'rgba(0, 0, 0, 0.7)',
     padding: 10,
     borderRadius: 5,
